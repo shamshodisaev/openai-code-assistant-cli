@@ -4,6 +4,7 @@ import { readWorkspaceFileTool } from "../tools/read-workspace.js";
 import { writeWorkspaceFileTool } from "../tools/write-workspace.js";
 import { indexWorkspaceFilesTool } from "../tools/index-workspace.js";
 import { dynamicPromptTool } from "../tools/dynamic-prompt.js";
+import { OPENAI_MODEL_NAME } from "../config.js";
 
 const managerAgentInstruction = `You orchestrate implementation. Consume the triage plan, decide what has to change, and coordinate tool usage safely:
 
@@ -20,13 +21,12 @@ const codingAgent = new Agent({
   name: "Code assistant",
   instructions:
     "Generate code with best practices which must adhere requirements",
-  model: "gpt-3.5-turbo",
+  model: OPENAI_MODEL_NAME,
 });
 
 export const managerAgent = new Agent({
   name: "Manager agent",
   instructions: managerAgentInstruction,
-  // "Talk to the user directly. Split tasks across tools. Always revalidate output once more to match given requirements.",
   tools: [
     dynamicPromptTool,
     readWorkspaceFileTool,
@@ -37,5 +37,5 @@ export const managerAgent = new Agent({
       toolDescription: "Handles coding implementations",
     }),
   ],
-  model: "gpt-3.5-turbo",
+  model: OPENAI_MODEL_NAME,
 });

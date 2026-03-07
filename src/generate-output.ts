@@ -21,6 +21,7 @@ export const generateOutput = async ({
 
   console.log(
     marked(`
+
 ${result.finalOutput}
 `),
   );

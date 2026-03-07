@@ -2,6 +2,7 @@ import { Agent } from "@openai/agents";
 import { readWorkspaceFileTool } from "../tools/read-workspace.js";
 import { indexWorkspaceFilesTool } from "../tools/index-workspace.js";
 import { dynamicPromptTool } from "../tools/dynamic-prompt.js";
+import { OPENAI_MODEL_NAME } from "../config.js";
 
 const customerAgentInstruction = `You are the intake specialist. Your job is to translate messy user asks into a concise plan for downstream agents. Operate with the following guardrails:
 
@@ -22,5 +23,5 @@ export const customerFacingTriageAgent = new Agent({
   name: "Customer-facing triage agent",
   instructions: customerAgentInstruction,
   tools: [dynamicPromptTool, indexWorkspaceFilesTool, readWorkspaceFileTool],
-  model: "gpt-3.5-turbo",
+  model: OPENAI_MODEL_NAME,
 });

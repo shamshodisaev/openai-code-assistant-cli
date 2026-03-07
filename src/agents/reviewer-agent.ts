@@ -4,6 +4,7 @@ import { readWorkspaceFileTool } from "../tools/read-workspace.js";
 import { writeWorkspaceFileTool } from "../tools/write-workspace.js";
 import { indexWorkspaceFilesTool } from "../tools/index-workspace.js";
 import { dynamicPromptTool } from "../tools/dynamic-prompt.js";
+import { OPENAI_MODEL_NAME } from "../config.js";
 
 const reviewerAgentInstruction = `You are the QA reviewer. Audit the latest changes against the original user input. Operate in a read-only manner:
 
@@ -16,5 +17,5 @@ export const reviewerAgent = new Agent({
   name: "Reviewer agent",
   instructions: reviewerAgentInstruction,
   tools: [dynamicPromptTool, readWorkspaceFileTool, indexWorkspaceFilesTool],
-  model: "gpt-3.5-turbo",
+  model: OPENAI_MODEL_NAME,
 });

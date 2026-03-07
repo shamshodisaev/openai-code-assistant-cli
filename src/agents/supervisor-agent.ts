@@ -6,6 +6,7 @@ import { readWorkspaceFileTool } from "../tools/read-workspace.js";
 import { writeWorkspaceFileTool } from "../tools/write-workspace.js";
 import { indexWorkspaceFilesTool } from "../tools/index-workspace.js";
 import { dynamicPromptTool } from "../tools/dynamic-prompt.js";
+import { OPENAI_MODEL_NAME } from "../config.js";
 
 const triageTool = customerFacingTriageAgent.asTool({
   toolName: "triage_specialist",
@@ -48,5 +49,5 @@ export const supervisorAgent = new Agent({
     writeWorkspaceFileTool,
     indexWorkspaceFilesTool,
   ],
-  model: "gpt-3.5-turbo",
+  model: OPENAI_MODEL_NAME,
 });
