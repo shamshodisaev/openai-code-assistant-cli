@@ -1,35 +1,44 @@
 import "dotenv/config";
-import { Agent, run } from "@openai/agents";
 import OpenAI from "openai";
-import { readWorkspaceFileTool } from "./tools/read-workspace.js";
-import { writeWorkspaceFileTool } from "./tools/write-workspace.js";
-import { indexWorkspaceFilesTool } from "./tools/index-workspace.js";
 import { marked } from "marked";
 import { markedTerminal } from "marked-terminal";
-import { dynamicPromptTool } from "./tools/dynamic-prompt.js";
 import { generateOutput } from "./generate-output.js";
-import { logOutputIteratively, selectOption } from "./utils/cmd-operations.js";
 
 marked.use(markedTerminal({}) as any);
 
 const client = new OpenAI();
 const { id: conversationId } = await client.conversations.create({});
 
-const input = process.argv
-  .find((arg) => arg.startsWith("--prompt"))
-  ?.replace("--prompt=", "");
-
-if (input) {
-  generateOutput({
-    input,
-    conversationId,
-  }).then((result) => {
-    console.log(marked(result));
-  });
-}
-
 // conversation history
 
+const abortController = new AbortController();
+let isProcessingRequest = false;
+
+console.log(marked("__Input prompt:__"));
+
 process.stdin.on("data", (chunk) => {
-  console.log(marked("received: " + chunk.toString()));
+  const input = chunk.toString();
+
+  if (isProcessingRequest) {
+    console.log(marked("interrupted"));
+    abortController.abort();
+  }
+
+  if (input.trim()) {
+    console.log(marked("**received:** " + chunk.toString()));
+
+    generateOutput({
+      input,
+      conversationId,
+      signal: abortController.signal,
+    })
+      .then((result) => {
+        console.log(`\r${marked(result)}`);
+      })
+      .finally(() => {
+        isProcessingRequest = false;
+      });
+  } else {
+    console.log(marked("__Input prompt:__"));
+  }
 });
