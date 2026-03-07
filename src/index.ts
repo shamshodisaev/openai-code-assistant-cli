@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 import "dotenv/config";
 import OpenAI from "openai";
 import { marked } from "marked";
@@ -14,6 +16,9 @@ const { id: conversationId } = await client.conversations.create({});
 const abortController = new AbortController();
 let isProcessingRequest = false;
 
+console.log(
+  "Hello! How I can assist you today? Is there something specific you need help with?",
+);
 console.log(marked("__Input prompt:__"));
 
 process.stdin.on("data", (chunk) => {
