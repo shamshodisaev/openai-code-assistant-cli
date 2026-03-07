@@ -8,7 +8,7 @@ import { marked } from "marked";
 import { markedTerminal } from "marked-terminal";
 import { dynamicPromptTool } from "./tools/dynamic-prompt.js";
 import { generateOutput } from "./generate-output.js";
-import { logThinkProcess, selectOption } from "./utils/cmd-operations.js";
+import { logOutputIteratively, selectOption } from "./utils/cmd-operations.js";
 
 marked.use(markedTerminal({}) as any);
 
@@ -32,8 +32,4 @@ if (input) {
 
 process.stdin.on("data", (chunk) => {
   console.log(marked("received: " + chunk.toString()));
-
-  let index = 1;
-
-  const intervalTimeout = logThinkProcess();
 });

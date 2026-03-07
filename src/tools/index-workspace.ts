@@ -22,7 +22,6 @@ export const indexWorkspaceFilesTool = tool({
   async execute() {
     const files: string[] = [];
     await traverse(workspaceRoot, files);
-    console.log(files, "files");
     return JSON.stringify({ files });
   },
 });

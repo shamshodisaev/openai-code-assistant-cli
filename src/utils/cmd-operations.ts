@@ -1,17 +1,17 @@
 import inquirer from "inquirer";
 
-export const logThinkProcess = () => {
+export const logOutputIteratively = (input: string) => {
   let index = 1;
 
   const intervalTimeout = setInterval(() => {
     process.stdout.write("\r");
     process.stdout.write(" ".repeat(40));
-    process.stdout.write(`\rthinking${".".repeat(index)}`);
+    process.stdout.write(`\r${input}${".".repeat(index)}`);
     index++;
     if (index > 3) {
       index = 1;
     }
-  }, 1000);
+  }, 500);
 
   return intervalTimeout;
 };

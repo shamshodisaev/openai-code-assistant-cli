@@ -3,6 +3,8 @@ import { run } from "@openai/agents";
 import { managerAgent } from "./agents/manager-agent.js";
 import { customerFacingTriageAgent } from "./agents/customer-triage-agent.js";
 import { reviewerAgent } from "./agents/reviewer-agent.js";
+import { marked } from "marked";
+import { logOutputIteratively } from "./utils/cmd-operations.js";
 
 export const generateOutput = async ({
   input,
@@ -11,6 +13,8 @@ export const generateOutput = async ({
   input: string;
   conversationId: string;
 }): Promise<string> => {
+  let logIntervalId = logOutputIteratively("thinking");
+
   const { finalOutput: requirementsResult } = await run(
     customerFacingTriageAgent,
     input,
@@ -19,17 +23,33 @@ export const generateOutput = async ({
     },
   );
 
-  console.log(requirementsResult, "requirements");
+  console.log(
+    marked(`
+    ${requirementsResult}, requirements
+    
+    `),
+  );
+
+  clearInterval(logIntervalId);
+  logIntervalId = logOutputIteratively("working");
 
   const result = await run(managerAgent, requirementsResult as string, {
     conversationId,
   });
 
-  console.log(result.finalOutput, "result");
+  console.log(
+    marked(`
+        ${result.finalOutput}, result
+    
+    `),
+  );
+
+  clearInterval(logIntervalId);
+  logOutputIteratively("reviewing");
 
   const reviewResults = await run(reviewerAgent, input, { conversationId });
 
-  console.log(reviewResults.finalOutput, "reviewResults");
+  console.log(marked(`${reviewResults.finalOutput}, reviewResults`));
 
   return result.finalOutput as string;
 };
