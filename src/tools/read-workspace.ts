@@ -29,10 +29,10 @@
 
 import path from "node:path";
 import fs from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 import { tool } from "@openai/agents";
+import { WORKSPACE_ROOT } from "../config.js";
 
-const workspaceRoot = fileURLToPath(new URL("../../", import.meta.url));
+const workspaceRoot = WORKSPACE_ROOT;
 
 const resolveWorkspacePath = (relativePath: string) => {
   const candidate = path.resolve(workspaceRoot, relativePath);

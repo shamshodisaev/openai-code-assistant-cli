@@ -1,10 +1,10 @@
 import path from "node:path";
 import fs from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 import { tool } from "@openai/agents";
 import z from "zod";
+import { WORKSPACE_ROOT } from "../config.js";
 
-const workspaceRoot = fileURLToPath(new URL("../../", import.meta.url));
+const workspaceRoot = WORKSPACE_ROOT;
 
 export const indexWorkspaceFilesTool = tool({
   name: "index_workspace_files",
