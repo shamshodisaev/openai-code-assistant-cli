@@ -62,8 +62,8 @@ npx openai-code-assistant
 
 ## Privacy
 
-This project is private and intended for internal use.
+The source code of this project is private and not for public distribution. However, the use of openai-code-assistant in any projects, whether internal or external, is welcomed and encouraged.
 
 ## License
 
-Private use only. Not for public distribution.
+The source code is private and not licensed for public distribution or modification. Usage of the tool itself in projects is permitted as described in the Privacy section.
