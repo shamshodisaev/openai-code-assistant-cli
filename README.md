@@ -56,7 +56,7 @@ npx openai-code-assistant
 
 ## Demo
 
-![Demo preview](dist/docs/assets/1.0.3.gif)
+![Demo preview](https://code-assistant.b-cdn.net/1.0.3.gif)
 
 ## Prerequisites
 
