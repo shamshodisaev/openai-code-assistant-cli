@@ -58,7 +58,7 @@ npx openai-code-assistant
 
 - Node.js installed (recommended version 16 or later).
 - OpenAI API key set in your environment variables as `OPENAI_API_KEY`.
-- Optionally, specify the OpenAI model name using the environment variable `OPENAI_MODEL_NAME`. Defaults to `gpt-3.5-turbo` if not set.
+- Optionally, specify the OpenAI model name using the environment variable `OPENAI_MODEL_NAME`. Defaults to `gpt-4.1-mini` if not set.
 
 ## Privacy
 

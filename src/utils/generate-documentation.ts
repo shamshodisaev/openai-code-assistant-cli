@@ -1,7 +1,7 @@
 import OpenAI from "openai";
 import { readFileContent } from "./files.js";
+import { OPENAI_MODEL_NAME } from "../config.js";
 
-const MODEL = "gpt-3.5-turbo";
 const openai = new OpenAI();
 
 export async function generateDocumentation(filePath: string) {
@@ -12,7 +12,7 @@ export async function generateDocumentation(filePath: string) {
   }
 
   const response = await openai.completions.create({
-    model: MODEL,
+    model: OPENAI_MODEL_NAME,
     prompt: `Generate documentation for the following code:\n\n${fileContent}`,
     max_tokens: 300,
   });
