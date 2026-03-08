@@ -14,6 +14,20 @@
   "author": "https://github.com/shamshodisaev",
   "license": "ISC",
   "description": "",
+  "keywords": [
+    "OpenAI",
+    "AI agents",
+    "CLI tool",
+    "code assistant",
+    "code review",
+    "documentation generator",
+    "refactoring",
+    "supervisor agent",
+    "AI task orchestration",
+    "chatbot",
+    "OpenAI CLI",
+    "interactive assistant"
+  ],
   "type": "module",
   "devDependencies": {
     "@types/node": "^25.3.3",
