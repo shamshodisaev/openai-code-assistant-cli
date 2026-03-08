@@ -4,6 +4,8 @@
 
 openai-code-assistant is a private command-line interface (CLI) tool that leverages OpenAI models by orchestrating AI agents to accomplish complex tasks such as code reviewing, generating documentation, refactoring, and providing intelligent assistance through AI models.
 
+A key component of this orchestration is the use of a `supervisorAgent`, which significantly improves task efficiency and accuracy. Unlike a simple chatbot AI that typically focuses on generating responses or implementations directly, the `supervisorAgent` validates the solutions it produces. This validation process ensures that tasks are not only implemented but also carefully checked for correctness and completeness before completion. This layered approach of implementation plus validation helps avoid common errors and improves overall task quality.
+
 The tool enables developers to interactively harness the power of OpenAI in their terminal workflows.
 
 ## Installation
