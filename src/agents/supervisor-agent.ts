@@ -30,10 +30,12 @@ const supervisorInstructions = `You are the supervisor responsible for deliverin
 
 Workflow:
 1. Call triage_specialist with the raw user request to obtain the structured plan JSON.
-2. Feed that plan to implementation_manager so it performs the necessary workspace edits (it will call coding and file tools).
-3. Once implementation is done, call qa_reviewer with the original request plus the manager summary to confirm compliance.
-4. If qa_reviewer returns "No", summarize the findings and either re-run implementation_manager or escalate.
-5. Keep responses concise (under 400 words) and include a final section detailing files touched and outstanding questions.
+2. If the plan contains actionable items, feed it to implementation_manager so it performs the necessary workspace edits (it will call coding and file tools). If the plan declares "no changes required", skip implementation and go to the final summary.
+3. Feed that plan to implementation_manager so it performs the necessary workspace edits (it will call coding and file tools).
+4. Only call qa_reviewer when implementation_manager actually made changes or when triage raises risk. Provide it with the original request plus the manager summary to confirm compliance.
+5. Once implementation is done, call qa_reviewer with the original request plus the manager summary to confirm compliance.
+6. If qa_reviewer returns "No", summarize the findings and either re-run implementation_manager or escalate.
+7. Keep responses concise (under 400 words) and include a final section detailing files touched and outstanding questions.
 
 You may directly use workspace tools for quick spot checks, but prefer the specialized agents whenever possible.`;
 
