@@ -1,44 +1,67 @@
-# Spey Project
+# openai-code-assistant
 
-## Project Description
-Spey is an advanced agent-based system designed to facilitate automated task management through specialized agents. These agents include Customer Triage, Manager, Reviewer, and Supervisor, each handling specific operational domains like customer inquiry triage, task management, review processes, and supervision. Spey leverages OpenAI models to enhance automation and intelligence in handling workflows.
+## Overview
 
-## Setup Instructions
-1. Clone the repository.
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Environment Configuration:
-   - Create a `.env` file in the root directory (if not existing).
-   - Set the following environment variables:
-     - `OPENAI_MODEL_NAME`: (Optional) OpenAI model to use. Defaults to `gpt-3.5-turbo` if unspecified.
-     - `AGENT_WORKSPACE_ROOT`: (Optional) Path to the workspace root directory. Defaults to current working directory.
+openai-code-assistant is a private command-line interface (CLI) tool that leverages OpenAI models by orchestrating AI agents to accomplish complex tasks such as code reviewing, generating documentation, refactoring, and providing intelligent assistance through AI models.
 
-## Running Instructions
-Run the system using:
+The tool enables developers to interactively harness the power of OpenAI in their terminal workflows.
+
+## Installation
+
+You can install openai-code-assistant either globally or as a dependency in your project.
+
+### Global Installation
+
 ```bash
-npm start
+npm install -g openai-code-assistant
 ```
 
-### Development vs Production
-- In development, you can run agents individually or in watch mode for rapid feedback (setup as needed).
-- Production mode runs the integrated system with all agents collaborating.
+This allows you to run the CLI tool anywhere on your system using the command:
 
-## Typical Workflow Example with Agents
-- Customer Triage Agent receives and categorizes incoming customer requests.
-- Manager Agent allocates tasks and resources based on triage results.
-- Reviewer Agent audits completed tasks for quality assurance.
-- Supervisor Agent oversees overall system health and performance.
+```bash
+openai-code-assistant
+```
 
-## Key Configuration Constants (src/config.ts)
-- `OPENAI_MODEL_NAME`: Specifies the AI model name, defaults to "gpt-3.5-turbo" if not set.
-- `WORKSPACE_ROOT`: Absolute path to the project workspace root, defaulting to the current working directory, configurable via `AGENT_WORKSPACE_ROOT`.
+### Local Installation
 
-## Dependencies
-Spey uses key dependencies including:
-- `dotenv`: To load environment variables.
-- `OpenAI API Client` (assumed, based on usage): For interacting with OpenAI models.
-- Various utilities for file handling and workspace management.
+Install openai-code-assistant as a dependency in your project's directory:
 
-Feel free to explore the source codes under `src/` folder to understand the implementation details of each component.
+```bash
+npm install openai-code-assistant
+```
+
+## Usage
+
+1. Navigate to your project directory:
+
+```bash
+cd ./my-project
+```
+
+2. Run the CLI tool:
+
+- If installed globally:
+
+```bash
+openai-code-assistant
+```
+
+- If installed locally:
+
+```bash
+npx openai-code-assistant
+```
+
+## Prerequisites
+
+- Node.js installed (recommended version 16 or later).
+- OpenAI API key set in your environment variables as `OPENAI_API_KEY`.
+- Optionally, specify the OpenAI model name using the environment variable `OPENAI_MODEL_NAME`. Defaults to `gpt-3.5-turbo` if not set.
+
+## Privacy
+
+This project is private and intended for internal use.
+
+## License
+
+Private use only. Not for public distribution.
