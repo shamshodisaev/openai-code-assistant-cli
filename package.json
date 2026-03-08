@@ -6,7 +6,8 @@
     "start": "node dist/index.js",
     "dev": "tsx src/index.ts",
     "typecheck": "tsc --noEmit",
-    "build": "tsc"
+    "build": "tsc && npm run copy-docs",
+    "copy-docs": "node scripts/copy-docs.mjs"
   },
   "bin": {
     "openai-code-assistant": "dist/index.js"
