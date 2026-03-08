@@ -1,7 +1,6 @@
 import "dotenv/config";
 import { run } from "@openai/agents";
 import { supervisorAgent } from "./agents/supervisor-agent.js";
-import { marked } from "marked";
 import { logOutputIteratively } from "./utils/cmd-operations.js";
 
 export const generateOutput = async ({
@@ -12,15 +11,19 @@ export const generateOutput = async ({
   input: string;
   conversationId: string;
   signal?: AbortController["signal"];
-}): Promise<string> => {
+}): Promise<string | undefined> => {
   const logIntervalId = logOutputIteratively("thinking");
+  let result;
+  try {
+    result = await run(supervisorAgent, input, {
+      conversationId,
+      ...(signal ? { signal } : undefined),
+    });
+  } catch (error: any) {
+    console.error(error?.message);
+  } finally {
+    clearInterval(logIntervalId);
+  }
 
-  const result = await run(supervisorAgent, input, {
-    conversationId,
-    ...(signal ? { signal } : undefined),
-  });
-
-  clearInterval(logIntervalId);
-
-  return result.finalOutput as string;
+  return result?.finalOutput;
 };

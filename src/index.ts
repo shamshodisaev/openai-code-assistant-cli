@@ -2,6 +2,7 @@
 
 import "dotenv/config";
 import OpenAI from "openai";
+import chalk from "chalk";
 import { marked } from "marked";
 import { markedTerminal } from "marked-terminal";
 import { generateOutput } from "./generate-output.js";
@@ -30,7 +31,7 @@ process.stdin.on("data", (chunk) => {
   }
 
   if (input.trim()) {
-    console.log(marked("**received:** " + chunk.toString()));
+    console.log(chalk.cyan("received:") + " " + chunk.toString());
 
     generateOutput({
       input,
@@ -38,7 +39,9 @@ process.stdin.on("data", (chunk) => {
       signal: abortController.signal,
     })
       .then((result) => {
-        console.log(`\r${marked(result)}`);
+        if (result) {
+          console.log(`\r${marked(result)}`);
+        }
       })
       .finally(() => {
         isProcessingRequest = false;

@@ -11,7 +11,7 @@
   "bin": {
     "openai-code-assistant": "dist/index.js"
   },
-  "author": "",
+  "author": "https://github.com/shamshodisaev",
   "license": "ISC",
   "description": "",
   "type": "module",
@@ -26,6 +26,7 @@
     "@openai/agents": "^0.5.3",
     "@types/inquirer": "^9.0.9",
     "@types/marked-terminal": "^6.1.1",
+    "chalk": "^5.6.2",
     "dotenv": "^17.3.1",
     "inquirer": "^13.3.0",
     "marked": "^15.0.12",
