@@ -1,5 +1,7 @@
-node_modules
+src/
+*.ts
+*.map
+scripts/
+.git/
 .env
-src
-.gitignore
-tsconfig.json
+/docs/assets/
