@@ -13,6 +13,12 @@ const client = new OpenAI();
 const { id: conversationId } = await client.conversations.create({});
 
 // conversation history
+// guardrails
+// documentation
+// interface
+// commands
+// add debug env variable for usage token limit monitoring
+// process interruption
 
 const abortController = new AbortController();
 let isProcessingRequest = false;

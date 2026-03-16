@@ -19,6 +19,7 @@ export const generateOutput = async ({
       conversationId,
       ...(signal ? { signal } : undefined),
     });
+    // console.log(result.runContext.usage);
   } catch (error: any) {
     console.error(error?.message);
   } finally {
